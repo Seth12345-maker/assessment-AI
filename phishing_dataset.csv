@@ -1,0 +1,41 @@
+import sys
+import subprocess
+import os
+
+print("🔍 DIAGNOSING PYTHON ISSUES...")
+print("=" * 50)
+
+# Check Python info
+print(f"Python executable: {sys.executable}")
+print(f"Python version: {sys.version}")
+print(f"Python path: {sys.path}")
+
+print("\n" + "=" * 50)
+print("📦 CHECKING PACKAGES...")
+
+try:
+    import pkg_resources
+    packages = [pkg.key for pkg in pkg_resources.working_set]
+    print(f"Installed packages: {len(packages)}")
+    print("pandas installed:", "pandas" in packages)
+    
+    if "pandas" in packages:
+        print("✅ Pandas IS installed in this Python")
+    else:
+        print("❌ Pandas is NOT installed in this Python")
+        
+except Exception as e:
+    print(f"Error checking packages: {e}")
+
+print("\n" + "=" * 50)
+print("🚀 QUICK FIX:")
+
+# Get the Python path
+python_path = sys.executable
+pip_path = python_path.replace("python.exe", "pip.exe")
+
+print(f"Run this command to install pandas:")
+print(f'"{pip_path}" install pandas')
+
+print(f"\nOr run this command:")
+print(f'"{python_path}" -m pip install pandas')
